@@ -10,9 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_04_30_120514) do
+ActiveRecord::Schema[7.2].define(version: 2025_04_30_150910) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "organizations", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "contact_email", null: false
+    t.string "tv_user_id"
+    t.string "tv_user_password"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contact_email"], name: "index_organizations_on_contact_email", unique: true
+  end
 
   create_table "super_admins", force: :cascade do |t|
     t.string "email", default: "", null: false

@@ -15,6 +15,7 @@ group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
+  gem "dotenv", "~> 3.1"
 end
 
 group :development do
@@ -29,3 +30,5 @@ end
 gem "bootstrap", "~> 5.3"
 gem "sassc-rails", "~> 2.1"
 gem "devise", "~> 4.9"
+gem "httparty", "~> 0.23.1"
+gem "oauth2", "~> 2.0"
