@@ -1,1 +1,7 @@
 @import "bootstrap";
+
+.sidebar {
+  height: calc(100vh - 56px);
+  position: sticky;
+  top: 56px;
+}

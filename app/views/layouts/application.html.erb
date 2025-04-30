@@ -20,7 +20,16 @@
   </head>
 
   <body>
-    <%= yield %>
+    <% flash.each do |key, msg| %>
+      <div class="alert alert-<%= key == "notice" ? "success" : "danger" %>">
+        <%= msg %>
+      </div>
+    <% end %>
+
+    <div class="container mt-5">
+      <%= yield %>
+    </div>
+
     <%= javascript_include_tag "application", "data-turbolinks-track": "reload" %>
   </body>
 </html>

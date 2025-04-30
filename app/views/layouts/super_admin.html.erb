@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Teamviewer Api Test" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container-fluid">
+        <%= link_to "MyApp", authenticated_root_path, class: "navbar-brand" %>
+
+        <% if super_admin_signed_in? %>
+          <div class="d-flex align-items-center ms-auto">
+            <span class="me-3">Hi, <%= current_super_admin.email %></span>
+          </div>
+        <% end %>
+      </div>
+    </nav>
+
+    <% if super_admin_signed_in? %>
+      <div class="container-fluid">
+        <div class="row">
+          <!-- Sidebar (only for signed-in admins) -->
+          <nav class="col-md-2 d-none d-md-flex flex-column bg-light sidebar p-4">
+            <ul class="nav flex-column mb-auto">
+              <li class="nav-item">
+                <%= link_to "Organizations",
+                            super_admin_organizations_path,
+                            class: "nav-link" %>
+              </li>
+            </ul>
+
+            <div class="mt-auto">
+              <%= button_to "Logout ⏻",
+                            destroy_super_admin_session_path,
+                            method: :delete,
+                            form_class: "d-inline",
+                            class: "nav-link btn btn-link text-start" %>
+            </div>
+          </nav>
+
+          <!-- Main content -->
+          <main class="col-md-10 ms-sm-auto px-4 py-4">
+            <%= yield %>
+          </main>
+        </div>
+      </div>
+    <% else %>
+      <!-- Public pages (login/signup) -->
+      <div class="container py-5">
+        <%= yield %>
+      </div>
+    <% end %>
+  </body>
+</html>

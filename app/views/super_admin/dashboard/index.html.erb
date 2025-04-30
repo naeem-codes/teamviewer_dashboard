@@ -1,0 +1,7 @@
+<!-- app/views/super_admin/dashboard/index.html.erb -->
+<div class="container mt-5">
+  <h1>Welcome, <%= current_super_admin.email %></h1>
+  <p>
+    <%= link_to "Manage Organizations", super_admin_organizations_path, class: "btn btn-outline-primary" %>
+  </p>
+</div>
