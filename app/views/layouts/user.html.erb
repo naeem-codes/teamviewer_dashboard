@@ -30,7 +30,7 @@
             </li>
             <% if current_user.mango_rep? %>
               <li class="nav-item">
-                <%= link_to "Integrations", "#", class: "nav-link" %>
+                <%= link_to "Integrations", integrations_path, class: "nav-link" %>
               </li>
             <% end %>
           </ul>

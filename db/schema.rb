@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_05_01_110959) do
+ActiveRecord::Schema[7.2].define(version: 2025_05_01_122728) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -21,6 +21,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_01_110959) do
     t.string "tv_user_password"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "teamviewer_access_token"
+    t.string "teamviewer_refresh_token"
+    t.datetime "teamviewer_expires_at"
     t.index ["contact_email"], name: "index_organizations_on_contact_email", unique: true
   end
 

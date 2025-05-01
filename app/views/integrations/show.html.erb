@@ -1,0 +1,13 @@
+<div class="container mt-5">
+  <h1>Integrations</h1>
+
+  <% if @connected %>
+    <div class="alert alert-success">✅ Connected to TeamViewer</div>
+  <% else %>
+    <%= button_to "Connect TeamViewer to Organization",
+          connect_integrations_path,
+          method: :get,
+          form: { data: { turbo: false } },
+          class: "btn btn-primary" %>
+  <% end %>
+</div>

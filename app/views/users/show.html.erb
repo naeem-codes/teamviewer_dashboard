@@ -1,9 +1,8 @@
 <h1>Welcome, <%= current_user.email %></h1>
 
-<p><strong>Your Organization TV User ID:</strong>
-  <%= @organization.tv_user_id %>
-</p>
+<div class="border p-4 my-4">
+  <h4 class="mb-4">Teamviewer credentials</h1>
 
-<p><strong>Your Organization TV Password:</strong>
-  <%= @organization.tv_user_password %>
-</p>
+  <strong>Email:</strong> <%= @organization.contact_email %> <br>
+  <strong>Password:</strong> <%= @organization.tv_user_password %>
+</div>

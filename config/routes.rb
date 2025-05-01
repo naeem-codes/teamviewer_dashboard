@@ -18,6 +18,10 @@ Rails.application.routes.draw do
     root to: "users#show", as: :authenticated_user_root
   end
 
+  get "/integrations",          to: "integrations#show",    as: :integrations
+  get "/integrations/connect",  to: "integrations#connect", as: :connect_integrations
+  get "/integrations/callback", to: "integrations#callback",as: :callback_integrations
+
   root to: "pages#home"
 
   get "up" => "rails/health#show", as: :rails_health_check

@@ -32,6 +32,14 @@ class TeamviewerClient
     end
   end
 
+  def authorize_url(redirect_uri)
+    @client.auth_code.authorize_url(redirect_uri: redirect_uri, display: "popup")
+  end
+
+  def get_token(code, redirect_uri)
+    @access_token = @client.auth_code.get_token(code, redirect_uri: redirect_uri)
+  end
+
   def create_user(email:, password:, name:)
     payload = { email:, password:, name:, language: "en" }
 
