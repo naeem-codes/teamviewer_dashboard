@@ -6,7 +6,9 @@ class SuperAdmin::OrganizationsController < SuperAdmin::ApplicationController
     @organizations = Organization.all
   end
 
-  def show; end
+  def show
+    @users = @organization.users
+  end
 
   def new
     @organization = Organization.new

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>TVDash</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container-fluid">
+        <%= link_to "TVDash", root_path, class: "navbar-brand" %>
+        <div class="d-flex ms-auto">
+          <%= link_to "Login", new_user_session_path, class: "btn btn-outline-primary" %>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-5 text-center">
+      <h1>Welcome to TVDash</h1>
+      <p>Your TeamViewer-powered organization dashboard</p>
+      <%= link_to "Log in to your organization", new_user_session_path,
+                  class: "btn btn-primary btn-lg mt-3" %>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+<h1>User details</h1>
+
+<ul class="list-unstyled">
+  <li><strong>Email:</strong> <%= @user.email %>
+    <% if @user.mango_rep? %>
+      <span class="badge bg-info text-dark ms-2">Mango Rep</span>
+    <% end %>
+  </li>
+  <li><strong>Organization:</strong> <%= @organization.name %></li>
+  <li><strong>Created:</strong> <%= l(@user.created_at, format: :short) %></li>
+</ul>
+
+<div class="mb-4">
+  <%= link_to "Edit", edit_super_admin_organization_user_path(@organization, @user),
+              class: "btn btn-outline-primary" %>
+  <%= link_to "Back", super_admin_organization_users_path(@organization),
+              class: "btn btn-link" %>
+</div>

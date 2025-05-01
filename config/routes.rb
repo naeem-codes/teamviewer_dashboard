@@ -1,16 +1,24 @@
 Rails.application.routes.draw do
   devise_for :super_admins, path: "admin", skip: [:registrations, :passwords]
+  devise_for :users, path: "users", skip: [:registrations, :passwords]
+
 
   namespace :super_admin do
     get "/", to: "dashboard#index", as: :dashboard
-    resources :organizations
+    resources :organizations do
+      resources :users
+    end
   end
 
   authenticated :super_admin do
     root to: "super_admin/dashboard#index", as: :authenticated_root
   end
 
-  root to: "devise/sessions#new"
+  authenticated :user do
+    root to: "users#show", as: :authenticated_user_root
+  end
+
+  root to: "pages#home"
 
   get "up" => "rails/health#show", as: :rails_health_check
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
