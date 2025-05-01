@@ -46,4 +46,27 @@ class TeamviewerClient
     response = self.class.post("/users", body: payload.to_json)
     JSON.parse(response.body)
   end
+
+  def list_groups
+    resp = @access_token.get("#{API_BASE}/groups")
+    body = JSON.parse(resp.body)
+    body.fetch("groups", [])
+  end
+
+  def add_device(remotecontrol_id:, groupid:, description: nil, alias_name: nil, password: nil)
+    raise "Missing access token" unless @access_token
+
+    payload = {
+      remotecontrol_id: "r#{remotecontrol_id}",
+      groupid:           groupid
+    }
+
+    payload[:description] = description if description
+    payload[:alias]       = alias_name  if alias_name
+    payload[:password]    = password    if password
+
+    response = @access_token.post("#{API_BASE}/devices", headers: { 'Content-Type' => 'application/json' }, body: JSON.generate(payload))
+
+    JSON.parse(response.body)
+  end
 end

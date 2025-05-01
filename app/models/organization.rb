@@ -4,6 +4,8 @@ class Organization < ApplicationRecord
   validates :name, :contact_email, presence: true
 
   has_many :users, dependent: :destroy
+  has_many :devices, dependent: :destroy
+  has_many :tv_groups, dependent: :destroy
 
   private
 

@@ -22,6 +22,18 @@ Rails.application.routes.draw do
   get "/integrations/connect",  to: "integrations#connect", as: :connect_integrations
   get "/integrations/callback", to: "integrations#callback",as: :callback_integrations
 
+  resources :tv_groups, only: [:index] do
+    collection do
+      post :sync
+    end
+  end
+
+  resources :devices do
+    member do
+      post :sync
+    end
+  end
+
   root to: "pages#home"
 
   get "up" => "rails/health#show", as: :rails_health_check

@@ -1,0 +1,24 @@
+<h1><%= @device.name %></h1>
+<p><%= @device.description %></p>
+
+<p><strong>TV Account ID:</strong> <%= @device.teamviewer_account_id.presence || "—" %></p>
+<p><strong>TV Password:</strong>   <%= @device.teamviewer_password.presence   || "—" %></p>
+<p><strong>TV Device Group:</strong>   <%= @device.tv_group&.name %></p>
+<p><strong>TV Device ID:</strong>   <%= @device.teamviewer_device_id.presence  || "Not yet synced" %></p>
+
+<% if @device.can_sync?(current_user.organization) %>
+  <%= button_to "Sync to TeamViewer", sync_device_path(@device),
+                method: :post,
+                form: { data: { turbo: false } },
+                class: "btn btn-warning me-2" %>
+<% elsif @device.can_connect?(current_user.organization) %>
+  <%= link_to "Connect to Device",
+              "https://start.teamviewer.com/device/#{@device.teamviewer_account_id}/authorization/password/mode/control",
+              target: "_blank",
+              class: "btn btn-success" %>
+<% end %>
+
+<div class="mt-4">
+  <%= link_to "Edit", edit_device_path(@device), class: "btn btn-secondary me-1" %>
+  <%= link_to "Back", devices_path, class: "btn btn-link" %>
+</div>

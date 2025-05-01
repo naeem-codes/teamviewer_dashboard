@@ -10,9 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_05_01_122728) do
+ActiveRecord::Schema[7.2].define(version: 2025_05_01_145348) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "devices", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.string "teamviewer_account_id"
+    t.string "teamviewer_password"
+    t.string "teamviewer_device_id"
+    t.bigint "organization_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "tv_group_id"
+    t.index ["organization_id"], name: "index_devices_on_organization_id"
+  end
 
   create_table "organizations", force: :cascade do |t|
     t.string "name", null: false
@@ -39,6 +52,16 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_01_122728) do
     t.index ["reset_password_token"], name: "index_super_admins_on_reset_password_token", unique: true
   end
 
+  create_table "tv_groups", force: :cascade do |t|
+    t.string "group_id"
+    t.string "name"
+    t.bigint "organization_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id", "group_id"], name: "index_tv_groups_on_organization_id_and_group_id", unique: true
+    t.index ["organization_id"], name: "index_tv_groups_on_organization_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.bigint "organization_id", null: false
     t.string "email", default: "", null: false
@@ -51,5 +74,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_01_122728) do
     t.index ["organization_id"], name: "index_users_on_organization_id"
   end
 
+  add_foreign_key "devices", "organizations"
+  add_foreign_key "tv_groups", "organizations"
   add_foreign_key "users", "organizations"
 end

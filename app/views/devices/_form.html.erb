@@ -1,0 +1,28 @@
+<%= form_with model: @device, local: true do |f| %>
+  <div class="mb-3"><%= f.label :name %>
+    <%= f.text_field :name, class: "form-control" %>
+  </div>
+  <div class="mb-3"><%= f.label :description %>
+    <%= f.text_area :description, class: "form-control" %>
+  </div>
+  <div class="mb-3">
+    <%= f.label :tv_group_id, "TeamViewer Group" %>
+    <%= f.collection_select :tv_group_id,
+                           @tv_groups,
+                           :id,
+                           :name,
+                           { prompt: "Select a group" },
+                           { class: "form-control" } %>
+    <small class="form-text text-muted">
+      Pick which TV-Group this device belongs to.
+    </small>
+  </div>
+  <div class="mb-3"><%= f.label :teamviewer_account_id, "TV Account ID" %>
+    <%= f.text_field :teamviewer_account_id, class: "form-control" %>
+  </div>
+  <div class="mb-3"><%= f.label :teamviewer_password, "TV Password" %>
+    <%= f.text_field :teamviewer_password, class: "form-control" %>
+    <small class="text-muted">Needed before you can sync</small>
+  </div>
+  <%= f.submit class: "btn btn-primary" %>
+<% end %>
