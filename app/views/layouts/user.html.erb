@@ -28,15 +28,13 @@
             <li class="nav-item">
               <%= link_to "Devices", devices_path, class: "nav-link" %>
             </li>
-            <% if current_user.mango_rep? %>
-              <li class="nav-item">
-                <%= link_to "Integrations", integrations_path, class: "nav-link" %>
-              </li>
-              <li class="nav-item">
-                <%= link_to "TeamViewer Groups", tv_groups_path,
-                            class: "nav-link" %>
-              </li>
-            <% end %>
+            <li class="nav-item">
+              <%= link_to "Integrations", integrations_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "TeamViewer Groups", tv_groups_path,
+                          class: "nav-link" %>
+            </li>
           </ul>
           <div class="mt-auto">
             <%= button_to "Logout ⏻",

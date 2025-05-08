@@ -12,7 +12,7 @@
         <td>
           <% if d.synced? %>
             <span class="badge bg-success">Synced</span>
-          <% elsif d.can_sync?(current_user.organization) %>
+          <% elsif d.can_sync? %>
             <span class="badge bg-warning">Ready to Sync</span>
           <% end %>
         </td>
@@ -24,7 +24,7 @@
                         data: { confirm: "Are you sure?" },
                         class: "btn btn-sm btn-danger me-1" %>
 
-          <% if d.can_sync?(current_user.organization) %>
+          <% if d.can_sync? %>
             <%= button_to "Sync to TeamViewer", sync_device_path(d),
                           method: :post,
                           form: { data: { turbo: false } },

@@ -1,8 +1,6 @@
 <h1><%= @organization.name %></h1>
 
 <p><strong>Contact Email:</strong> <%= @organization.contact_email %></p>
-<p><strong>TV User ID:</strong> <%= @organization.tv_user_id %></p>
-<p><strong>TV Password:</strong> <%= @organization.tv_user_password %></p>
 
 <div class="mb-4">
   <%= link_to "Edit", edit_super_admin_organization_path(@organization),
@@ -28,9 +26,6 @@
         <tr>
           <td>
             <%= user.email %>
-            <% if user.mango_rep? %>
-              <span class="badge bg-info text-dark ms-2">Mango Rep</span>
-            <% end %>
           </td>
           <td><%= l(user.created_at, format: :short) %></td>
           <td>

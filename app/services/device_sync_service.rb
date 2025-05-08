@@ -3,12 +3,12 @@ class DeviceSyncService
 
   def initialize(device)
     @device = device
-    @org    = device.organization
-    @client = TeamviewerClient.new(user: @org)
+    @user   = device.user
+    @client = TeamviewerClient.new(user: @user)
   end
 
   def call
-    unless @device.can_sync?(@org)
+    unless @device.can_sync?
       return ServiceResult.new(false, "Need TV account ID, password, group, and org connected.")
     end
 

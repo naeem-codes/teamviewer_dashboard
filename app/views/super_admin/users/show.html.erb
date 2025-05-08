@@ -1,13 +1,11 @@
 <h1>User details</h1>
 
 <ul class="list-unstyled">
-  <li><strong>Email:</strong> <%= @user.email %>
-    <% if @user.mango_rep? %>
-      <span class="badge bg-info text-dark ms-2">Mango Rep</span>
-    <% end %>
-  </li>
+  <li><strong>Email:</strong> <%= @user.email %></li>
   <li><strong>Organization:</strong> <%= @organization.name %></li>
   <li><strong>Created:</strong> <%= l(@user.created_at, format: :short) %></li>
+  <li><strong>TV User ID:</strong> <%= @user.teamviewer_user_id %></li>
+  <li><strong>TV Password:</strong> <%= @user.teamviewer_user_password %></li>
 </ul>
 
 <div class="mb-4">

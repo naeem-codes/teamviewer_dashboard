@@ -2,21 +2,20 @@ class DevicesController < ApplicationController
   layout "user"
   before_action :authenticate_user!
   before_action :set_device,    only: %i[show edit update destroy sync]
-  before_action :ensure_owner!, only: %i[show edit update destroy sync]
 
   def index
-    @devices = current_user.organization.devices
+    @devices = current_user.devices
   end
 
   def show; end
 
   def new
-    @device = current_user.organization.devices.build
-    @tv_groups = current_user.organization.tv_groups
+    @device   = current_user.devices.build
+    @tv_groups = current_user.tv_groups
   end
 
   def create
-    @device = current_user.organization.devices.build(device_params)
+    @device = current_user.devices.build(device_params)
     if @device.save
       redirect_to devices_path, notice: "Device created"
     else
@@ -25,7 +24,7 @@ class DevicesController < ApplicationController
   end
 
   def edit
-    @tv_groups = current_user.organization.tv_groups
+    @tv_groups = current_user.tv_groups
   end
 
   def update
@@ -54,11 +53,7 @@ class DevicesController < ApplicationController
   private
 
   def set_device
-    @device = Device.find(params[:id])
-  end
-
-  def ensure_owner!
-    redirect_to(devices_path, alert: "Access denied") unless @device.organization_id == current_user.organization_id
+    @device = current_user.devices.find(params[:id])
   end
 
   def device_params

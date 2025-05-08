@@ -3,6 +3,5 @@ class UsersController < ApplicationController
   before_action :authenticate_user!
 
   def show
-    @organization = current_user.organization
   end
 end

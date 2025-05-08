@@ -20,7 +20,7 @@ Rails.application.routes.draw do
 
   get "/integrations",          to: "integrations#show",    as: :integrations
   get "/integrations/connect",  to: "integrations#connect", as: :connect_integrations
-  get "/integrations/callback", to: "integrations#callback",as: :callback_integrations
+  get "/integrations/callback", to: "integrations#callback", as: :callback_integrations
 
   resources :tv_groups, only: [:index] do
     collection do

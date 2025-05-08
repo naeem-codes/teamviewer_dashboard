@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_05_01_145348) do
+ActiveRecord::Schema[7.2].define(version: 2025_05_07_183706) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -20,23 +20,18 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_01_145348) do
     t.string "teamviewer_account_id"
     t.string "teamviewer_password"
     t.string "teamviewer_device_id"
-    t.bigint "organization_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "tv_group_id"
-    t.index ["organization_id"], name: "index_devices_on_organization_id"
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_devices_on_user_id"
   end
 
   create_table "organizations", force: :cascade do |t|
     t.string "name", null: false
     t.string "contact_email", null: false
-    t.string "tv_user_id"
-    t.string "tv_user_password"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "teamviewer_access_token"
-    t.string "teamviewer_refresh_token"
-    t.datetime "teamviewer_expires_at"
     t.index ["contact_email"], name: "index_organizations_on_contact_email", unique: true
   end
 
@@ -55,11 +50,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_01_145348) do
   create_table "tv_groups", force: :cascade do |t|
     t.string "group_id"
     t.string "name"
-    t.bigint "organization_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["organization_id", "group_id"], name: "index_tv_groups_on_organization_id_and_group_id", unique: true
-    t.index ["organization_id"], name: "index_tv_groups_on_organization_id"
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_tv_groups_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -69,12 +63,16 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_01_145348) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "mango_rep", default: false, null: false
+    t.string "teamviewer_access_token"
+    t.string "teamviewer_refresh_token"
+    t.datetime "teamviewer_expires_at"
+    t.string "teamviewer_user_id"
+    t.string "teamviewer_user_password"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["organization_id"], name: "index_users_on_organization_id"
   end
 
-  add_foreign_key "devices", "organizations"
-  add_foreign_key "tv_groups", "organizations"
+  add_foreign_key "devices", "users"
+  add_foreign_key "tv_groups", "users"
   add_foreign_key "users", "organizations"
 end
