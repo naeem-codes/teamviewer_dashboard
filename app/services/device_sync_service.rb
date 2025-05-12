@@ -4,7 +4,6 @@ class DeviceSyncService
   def initialize(device)
     @device = device
     @user   = device.user
-    @client = TeamviewerClient.new(user: @user)
   end
 
   def call
@@ -12,7 +11,7 @@ class DeviceSyncService
       return ServiceResult.new(false, "Need TV account ID, password, group, and org connected.")
     end
 
-    resp = @client.add_device(
+    resp = TeamviewerClient.new.add_device(
       remotecontrol_id: @device.teamviewer_account_id,
       groupid:          TvGroup.find(@device.tv_group_id).group_id,
       alias_name:       @device.name,

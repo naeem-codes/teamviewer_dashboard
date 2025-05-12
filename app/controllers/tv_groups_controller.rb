@@ -1,27 +1,55 @@
 class TvGroupsController < ApplicationController
   layout "user"
   before_action :authenticate_user!
+  before_action :set_group, only: %i[edit update]
 
   def index
     @tv_groups = current_user.tv_groups.order(:name)
   end
 
-  def sync
-    client = TeamviewerClient.new(user: current_user)
-    groups = client.list_groups
 
-    groups.each do |g|
-      current_user.tv_groups
-         .find_or_create_by!(group_id: g["id"]) { |tg| tg.name = g["name"] }
+  def new
+    @tv_group = current_user.tv_groups.new
+  end
+
+  def create
+    @tv_group = current_user.tv_groups.new(tv_group_params.except(:public))
+    resp = TeamviewerClient.new.create_group(name: @tv_group.name)
+
+    if resp["id"]
+      @tv_group.group_id = resp["id"]
+      @tv_group.public   = tv_group_params[:public]
+
+      if @tv_group.save
+        redirect_to tv_groups_path, notice: "Group created"
+      else
+        flash.now[:alert] = "Could not save group locally"
+        render :new
+      end
+    else
+      flash.now[:alert] = "TV create failed: #{resp["error_description"] || resp["error"]}"
+      render :new
     end
+  end
 
-    valid_ids = groups.map { |g| g["id"] }
-    current_user.tv_groups.where.not(group_id: valid_ids).destroy_all
+  def edit
+  end
 
-    redirect_to tv_groups_path,
-                notice: "Groups re-synced with TeamViewer"
-  rescue => e
-    redirect_to tv_groups_path,
-                alert: "Sync failed: #{e.message}"
+  def update
+    if @tv_group.update(tv_group_params.except(:shared_permissions))
+      redirect_to tv_groups_path, notice: "Group updated"
+    else
+      render :edit
+    end
+  end
+
+  private
+
+  def set_group
+    @tv_group = current_user.tv_groups.find(params[:id])
+  end
+
+  def tv_group_params
+    params.require(:tv_group).permit(:name, :public)
   end
 end

@@ -5,6 +5,11 @@ class DevicesController < ApplicationController
 
   def index
     @devices = current_user.devices
+    @shared_devices = Device.includes(:tv_group, :user)
+                            .where(tv_groups: { public: true }, users: { organization_id: current_user.organization_id })
+                            .where.not(teamviewer_device_id: nil)
+                            .where.not(user_id: current_user.id)
+                            .distinct
   end
 
   def show; end

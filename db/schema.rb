@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_05_07_183706) do
+ActiveRecord::Schema[7.2].define(version: 2025_05_08_120121) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -22,8 +22,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_07_183706) do
     t.string "teamviewer_device_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "tv_group_id"
     t.bigint "user_id", null: false
+    t.bigint "tv_group_id"
+    t.index ["tv_group_id"], name: "index_devices_on_tv_group_id"
     t.index ["user_id"], name: "index_devices_on_user_id"
   end
 
@@ -53,6 +54,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_07_183706) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.boolean "public", default: false, null: false
+    t.jsonb "shared_permissions", default: [], null: false
     t.index ["user_id"], name: "index_tv_groups_on_user_id"
   end
 
@@ -72,6 +75,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_07_183706) do
     t.index ["organization_id"], name: "index_users_on_organization_id"
   end
 
+  add_foreign_key "devices", "tv_groups"
   add_foreign_key "devices", "users"
   add_foreign_key "tv_groups", "users"
   add_foreign_key "users", "organizations"

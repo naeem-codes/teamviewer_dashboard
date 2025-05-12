@@ -7,14 +7,13 @@ class Device < ApplicationRecord
   def synced? = teamviewer_device_id.present?
 
   def can_sync?
-    user.teamviewer_access_token.present? &&
-      teamviewer_account_id.present? &&
-      teamviewer_password.present? &&
-      tv_group_id.present? &&
-      !synced?
+    teamviewer_account_id.present? &&
+    teamviewer_password.present? &&
+    tv_group_id.present? &&
+    !synced?
   end
 
   def can_connect?(org)
-    user.teamviewer_access_token.present? && synced?
+    synced?
   end
 end

@@ -1,28 +1,20 @@
-<div class="container mt-5">
-  <h1>
-    TeamViewer Groups
-    <%= button_to "Sync with TeamViewer",
-          sync_tv_groups_path,
-          method: :post,
-          form: { data: { turbo: false } },
-          class: "btn btn-sm btn-secondary ms-3" %>
-  </h1>
+<h1>Device Groups</h1>
+<%= link_to "New Group", new_tv_group_path, class: "btn btn-primary mb-3" %>
 
-  <% if @tv_groups.any? %>
-    <table class="table mt-3">
-      <thead>
-        <tr><th>Group ID</th><th>Name</th></tr>
-      </thead>
-      <tbody>
-        <% @tv_groups.each do |tg| %>
-          <tr>
-            <td><%= tg.group_id %></td>
-            <td><%= tg.name %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  <% else %>
-    <p class="text-muted mt-3">No TeamViewer groups fetched yet.</p>
-  <% end %>
-</div>
+<table class="table">
+  <thead>
+    <tr><th>Name</th><th>Public?</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% @tv_groups.each do |g| %>
+      <tr>
+        <td><%= g.name %></td>
+        <td><%= g.public? ? "✓" : "—" %></td>
+        <td>
+          <%= link_to "Edit", edit_tv_group_path(g),
+                      class: "btn btn-sm btn-secondary" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

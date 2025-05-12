@@ -7,39 +7,6 @@ class TeamviewerClient
   headers  "Authorization" => "Bearer #{ENV.fetch("TEAMVIEWER_SCRIPT_TOKEN")}",
            "Content-Type" => "application/json"
 
-  API_BASE = "https://webapi.teamviewer.com/api/v1"
-
-  def initialize(user: nil)
-    @client = OAuth2::Client.new(
-      ENV["TEAMVIEWER_CLIENT_ID"],
-      ENV["TEAMVIEWER_CLIENT_SECRET"],
-      site: "https://login.teamviewer.com",
-      authorize_url: "/oauth2/authorize",
-      token_url: "#{API_BASE}/oauth2/token",
-      token_method: :post,
-      auth_scheme: :request_body
-    )
-
-    if user&.teamviewer_access_token
-      @access_token = OAuth2::AccessToken.new(
-        @client,
-        user.teamviewer_access_token,
-        refresh_token: user.teamviewer_refresh_token,
-        expires_at: user.teamviewer_expires_at.to_i
-      )
-    else
-      @access_token = nil
-    end
-  end
-
-  def authorize_url(redirect_uri)
-    @client.auth_code.authorize_url(redirect_uri: redirect_uri, display: "popup")
-  end
-
-  def get_token(code, redirect_uri)
-    @access_token = @client.auth_code.get_token(code, redirect_uri: redirect_uri)
-  end
-
   def create_user(email:, password:, name:)
     payload = { email:, password:, name:, language: "en" }
 
@@ -47,15 +14,7 @@ class TeamviewerClient
     JSON.parse(response.body)
   end
 
-  def list_groups
-    resp = @access_token.get("#{API_BASE}/groups")
-    body = JSON.parse(resp.body)
-    body.fetch("groups", [])
-  end
-
   def add_device(remotecontrol_id:, groupid:, description: nil, alias_name: nil, password: nil)
-    raise "Missing access token" unless @access_token
-
     payload = {
       remotecontrol_id: "r#{remotecontrol_id}",
       groupid:           groupid
@@ -65,8 +24,27 @@ class TeamviewerClient
     payload[:alias]       = alias_name  if alias_name
     payload[:password]    = password    if password
 
-    response = @access_token.post("#{API_BASE}/devices", headers: { 'Content-Type' => 'application/json' }, body: JSON.generate(payload))
-
+    response = self.class.post("/devices", headers: { 'Content-Type' => 'application/json' }, body: payload.to_json)
     JSON.parse(response.body)
+  end
+
+  def create_group(name:)
+    resp = self.class.post("/groups",body: { name: name }.to_json)
+    JSON.parse(resp.body)
+  end
+
+  def share_group(group_id:, users:)
+    resp = self.class.post("/groups/#{group_id}/share_group", body: { users: users }.to_json)
+    return [] if resp.code == 204
+    JSON.parse(resp.body)
+  end
+
+  def unshare_group(group_id:, user_ids:)
+    resp = self.class.post(
+      "/groups/#{group_id}/unshare_group",
+      body:    { users: user_ids }.to_json
+    )
+    return [] if resp.code == 204
+    JSON.parse(resp.body) rescue []
   end
 end
